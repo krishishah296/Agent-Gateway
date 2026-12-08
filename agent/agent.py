@@ -10,6 +10,19 @@ load_dotenv()
 BANK_URL = "http://localhost:8001"
 INSURANCE_URL = "http://localhost:8002"
 
+GATEWAY_URL = "http://localhost:8000/tool-call"
+AGENT_ID = "agent-alice-1"
+
+
+def call_gateway(tool: str, **args):
+    args = {k: v for k, v in args.items() if v is not None}
+    r = httpx.post(
+        GATEWAY_URL,
+        json={"agent_id": AGENT_ID, "tool": tool, "args": args},
+        timeout=30,
+    )
+    return r.json()
+
 client = OpenAI(
     api_key=os.environ["LLM_API_KEY"],
     base_url=os.environ["LLM_BASE_URL"],
@@ -122,7 +135,7 @@ def run_agent(user_message: str, max_steps: int = 5) -> str:
             args = json.loads(call.function.arguments)
             print(f"  [tool] {name}({args})")
             try:
-                result = TOOL_FUNCTIONS[name](**args)
+                result = call_gateway(name, **args)
             except Exception as e:
                 result = {"error": str(e)}
             messages.append({
