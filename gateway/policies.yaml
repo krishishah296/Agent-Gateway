@@ -1,0 +1,24 @@
+agents:
+  agent-alice-1:
+    allowed_tools:
+      - get_balance
+      - get_transactions
+      - transfer_money
+      - add_payee
+      - get_policy
+      - file_claim
+      - update_policy
+    accounts: [ACC-1001]
+    policies: [POL-2001]
+    payees: [ACC-1002]
+
+tools:
+  transfer_money:
+    max_amount: 500
+    require_known_payee: true
+  add_payee:
+    decision: needs_approval
+  update_policy:
+    decision: needs_approval
+  file_claim:
+    needs_approval_above: 10000
