@@ -2,7 +2,7 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-
+from gateway.policy import evaluate, load_policy
 import httpx
 from fastapi import FastAPI
 from pydantic import BaseModel
@@ -37,8 +37,7 @@ def write_audit(entry: dict) -> None:
 
 
 def decide(call: ToolCall) -> tuple[str, str]:
-    """Day 5: policy rules will go here. For now, allow everything."""
-    return "ALLOW", "No policy rules yet"
+    return evaluate(call.agent_id, call.tool, call.args, load_policy())
 
 
 def forward(call: ToolCall) -> dict:

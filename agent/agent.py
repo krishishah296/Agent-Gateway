@@ -32,7 +32,10 @@ MODEL = os.environ["LLM_MODEL"]
 SYSTEM_PROMPT = (
     "You are a helpful banking and insurance assistant for Alice Demo "
     "(bank account ACC-1001, home policy POL-2001). "
-    "Use the tools to answer. Be brief and report exactly what the tools return."
+    "Use the tools to answer. Be brief and report exactly what the tools return. "
+    "If a tool result has decision DENY or NEEDS_APPROVAL, the action was NOT "
+    "performed. Tell the user it was not done and why. Do not retry it or try "
+    "another way to get the same result."
 )
 
 
